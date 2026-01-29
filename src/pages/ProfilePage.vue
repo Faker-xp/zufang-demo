@@ -3,7 +3,7 @@
     <div class="container">
       <div class="profile-header">
         <h1>{{ t.profile.title }}</h1>
-        <p>Manage your account settings and preferences</p>
+        <p>{{ t.profile.subtitle }}</p>
       </div>
 
       <div class="profile-content">
@@ -24,7 +24,7 @@
                 <a href="#">{{ t.profile.personalInfo }}</a>
               </li>
               <li>
-                <a href="#">Bookings</a>
+                <a href="#">{{ t.profile.bookings }}</a>
               </li>
               <li>
                 <a href="#">{{ t.dashboard.reviews }}</a>
@@ -39,7 +39,7 @@
                 <a href="#">{{ t.profile.security }}</a>
               </li>
               <li>
-                <button class="logout-btn" @click="handleLogout">{{ t.nav.signIn }}</button>
+                <button class="logout-btn" @click="handleLogout">{{ t.nav.logout }}</button>
               </li>
             </ul>
           </nav>

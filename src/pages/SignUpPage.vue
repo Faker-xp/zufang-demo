@@ -115,12 +115,12 @@ const formData = ref({
 
 const handleSignUp = async () => {
   if (formData.value.password !== formData.value.confirmPassword) {
-    alert('Passwords do not match');
+    alert(t.signUp.errors.passwordsDontMatch);
     return;
   }
 
   if (!formData.value.terms) {
-    alert('Please agree to the Terms and Conditions');
+    alert(t.signUp.errors.agreeToTerms);
     return;
   }
 
@@ -138,7 +138,7 @@ const handleSignUp = async () => {
     router.push('/');
   } catch (error) {
     console.error('Sign up error:', error);
-    alert('Failed to sign up. Please try again.');
+    alert(t.signUp.errors.signUpFailed);
   } finally {
     isLoading.value = false;
   }

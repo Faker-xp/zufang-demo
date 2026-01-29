@@ -71,7 +71,7 @@
               <div class="property-rating">
                 <span class="rating">{{ property.rating }}</span>
                 <span class="rating-count">({{ property.reviewCount }} {{ t.property.reviews }})</span>
-                <span class="superhost" v-if="property.isSuperhost">Superhost</span>
+                <span class="superhost" v-if="property.isSuperhost">{{ t.property.superhost }}</span>
               </div>
             </div>
 
@@ -397,10 +397,10 @@ const bookProperty = async () => {
   try {
     // 这里应该调用预订服务
     console.log('Booking property:', property.value.id, bookingParams.value);
-    alert('Booking request submitted!');
+    alert(t.booking.submitted);
   } catch (error) {
     console.error('Error booking property:', error);
-    alert('Failed to book property. Please try again.');
+    alert(t.booking.failed);
   }
 };
 

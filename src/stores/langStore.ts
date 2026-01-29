@@ -15,6 +15,7 @@ export const useLangStore = defineStore('lang', () => {
       becomeHost: string;
       signIn: string;
       signUp: string;
+      logout: string;
     };
     search: {
       title: string;
@@ -40,12 +41,17 @@ export const useLangStore = defineStore('lang', () => {
       night: string;
       reviews: string;
       more: string;
+      superhost: string;
     };
     buttons: {
       loadMore: string;
       bookNow: string;
       contactHost: string;
       showAllReviews: string;
+      viewAll: string;
+      addNew: string;
+      edit: string;
+      view: string;
     };
     detail: {
       about: string;
@@ -73,6 +79,9 @@ export const useLangStore = defineStore('lang', () => {
       facebook: string;
       noAccount: string;
       signUp: string;
+      errors: {
+        signInFailed: string;
+      };
     };
     signUp: {
       title: string;
@@ -89,6 +98,11 @@ export const useLangStore = defineStore('lang', () => {
       signUp: string;
       haveAccount: string;
       signIn: string;
+      errors: {
+        passwordsDontMatch: string;
+        agreeToTerms: string;
+        signUpFailed: string;
+      };
     };
     dashboard: {
       title: string;
@@ -99,6 +113,13 @@ export const useLangStore = defineStore('lang', () => {
       messages: string;
       reviews: string;
       settings: string;
+      earnings: string;
+      calendar: string;
+      totalBookings: string;
+      totalEarnings: string;
+      averageRating: string;
+      upcomingBookings: string;
+      confirmed: string;
     };
     profile: {
       title: string;
@@ -109,6 +130,12 @@ export const useLangStore = defineStore('lang', () => {
       notifications: string;
       save: string;
       cancel: string;
+      subtitle: string;
+      bookings: string;
+    };
+    booking: {
+      submitted: string;
+      failed: string;
     };
     footer: {
       support: string;
@@ -148,7 +175,8 @@ export const useLangStore = defineStore('lang', () => {
         stays: 'Stays',
         becomeHost: 'Become a host',
         signIn: 'Sign in',
-        signUp: 'Sign up'
+        signUp: 'Sign up',
+        logout: 'Sign out'
       },
       // 首页搜索
       search: {
@@ -176,14 +204,19 @@ export const useLangStore = defineStore('lang', () => {
         guests: 'guests',
         night: 'night',
         reviews: 'reviews',
-        more: 'more'
+        more: 'more',
+        superhost: 'Superhost'
       },
       // 按钮
       buttons: {
         loadMore: 'Load More',
         bookNow: 'Book now',
         contactHost: 'Contact host',
-        showAllReviews: 'Show all reviews'
+        showAllReviews: 'Show all reviews',
+        viewAll: 'View All',
+        addNew: 'Add New Property',
+        edit: 'Edit',
+        view: 'View'
       },
       // 详情页
       detail: {
@@ -212,7 +245,10 @@ export const useLangStore = defineStore('lang', () => {
         google: 'Continue with Google',
         facebook: 'Continue with Facebook',
         noAccount: "Don't have an account?",
-        signUp: 'Sign up'
+        signUp: 'Sign up',
+        errors: {
+          signInFailed: 'Failed to sign in. Please check your credentials and try again.'
+        }
       },
       // 注册页
       signUp: {
@@ -229,7 +265,12 @@ export const useLangStore = defineStore('lang', () => {
         signingUp: 'Signing up...',
         signUp: 'Sign up',
         haveAccount: 'Already have an account?',
-        signIn: 'Sign in'
+        signIn: 'Sign in',
+        errors: {
+          passwordsDontMatch: 'Passwords do not match',
+          agreeToTerms: 'Please agree to the Terms and Conditions',
+          signUpFailed: 'Failed to sign up. Please try again.'
+        }
       },
       // 仪表盘
       dashboard: {
@@ -240,7 +281,14 @@ export const useLangStore = defineStore('lang', () => {
         performance: 'Performance',
         messages: 'Messages',
         reviews: 'Reviews',
-        settings: 'Settings'
+        settings: 'Settings',
+        earnings: 'Earnings',
+        calendar: 'Calendar',
+        totalBookings: 'Total Bookings',
+        totalEarnings: 'Total Earnings',
+        averageRating: 'Average Rating',
+        upcomingBookings: 'Upcoming Bookings',
+        confirmed: 'Confirmed'
       },
       // 个人资料
       profile: {
@@ -251,7 +299,14 @@ export const useLangStore = defineStore('lang', () => {
         payments: 'Payments',
         notifications: 'Notifications',
         save: 'Save',
-        cancel: 'Cancel'
+        cancel: 'Cancel',
+        subtitle: 'Manage your account settings and preferences',
+        bookings: 'Bookings'
+      },
+      // 预订
+      booking: {
+        submitted: 'Booking request submitted!',
+        failed: 'Failed to book property. Please try again.'
       },
       // 页脚
       footer: {
@@ -290,7 +345,8 @@ export const useLangStore = defineStore('lang', () => {
         stays: '住宿',
         becomeHost: '成为房东',
         signIn: '登录',
-        signUp: '注册'
+        signUp: '注册',
+        logout: '退出登录'
       },
       // 首页搜索
       search: {
@@ -318,14 +374,19 @@ export const useLangStore = defineStore('lang', () => {
         guests: '房客',
         night: '晚',
         reviews: '评价',
-        more: '更多'
+        more: '更多',
+        superhost: '超赞房东'
       },
       // 按钮
       buttons: {
         loadMore: '加载更多',
         bookNow: '立即预订',
         contactHost: '联系房东',
-        showAllReviews: '查看全部评价'
+        showAllReviews: '查看全部评价',
+        viewAll: '查看全部',
+        addNew: '添加新房源',
+        edit: '编辑',
+        view: '查看'
       },
       // 详情页
       detail: {
@@ -354,7 +415,10 @@ export const useLangStore = defineStore('lang', () => {
         google: '使用 Google 继续',
         facebook: '使用 Facebook 继续',
         noAccount: '还没有账户？',
-        signUp: '注册'
+        signUp: '注册',
+        errors: {
+          signInFailed: '登录失败，请检查您的凭据并重试。'
+        }
       },
       // 注册页
       signUp: {
@@ -371,7 +435,12 @@ export const useLangStore = defineStore('lang', () => {
         signingUp: '注册中...',
         signUp: '注册',
         haveAccount: '已经有账户？',
-        signIn: '登录'
+        signIn: '登录',
+        errors: {
+          passwordsDontMatch: '密码不匹配',
+          agreeToTerms: '请同意条款和条件',
+          signUpFailed: '注册失败，请重试。'
+        }
       },
       // 仪表盘
       dashboard: {
@@ -382,7 +451,14 @@ export const useLangStore = defineStore('lang', () => {
         performance: '业绩',
         messages: '消息',
         reviews: '评价',
-        settings: '设置'
+        settings: '设置',
+        earnings: '收益',
+        calendar: '日历',
+        totalBookings: '总预订数',
+        totalEarnings: '总收益',
+        averageRating: '平均评分',
+        upcomingBookings: '即将到来的预订',
+        confirmed: '已确认'
       },
       // 个人资料
       profile: {
@@ -393,7 +469,14 @@ export const useLangStore = defineStore('lang', () => {
         payments: '支付',
         notifications: '通知',
         save: '保存',
-        cancel: '取消'
+        cancel: '取消',
+        subtitle: '管理您的账户设置和偏好',
+        bookings: '预订'
+      },
+      // 预订
+      booking: {
+        submitted: '预订请求已提交！',
+        failed: '预订失败，请重试。'
       },
       // 页脚
       footer: {

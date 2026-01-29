@@ -113,7 +113,7 @@ const handleSignIn = async () => {
     router.push('/');
   } catch (error) {
     console.error('Sign in error:', error);
-    alert('Failed to sign in. Please check your credentials and try again.');
+    alert(t.signIn.errors.signInFailed);
   } finally {
     isLoading.value = false;
   }

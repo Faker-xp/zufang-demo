@@ -14,7 +14,7 @@
             </div>
             <div class="host-details">
               <h3>{{ user?.name }}</h3>
-              <p>Superhost</p>
+              <p>{{ t.property.superhost }}</p>
             </div>
           </div>
 
@@ -36,10 +36,10 @@
                 <a href="#">{{ t.dashboard.reviews }}</a>
               </li>
               <li>
-                <a href="#">Earnings</a>
+                <a href="#">{{ t.dashboard.earnings }}</a>
               </li>
               <li>
-                <a href="#">Calendar</a>
+                <a href="#">{{ t.dashboard.calendar }}</a>
               </li>
               <li>
                 <a href="#">{{ t.dashboard.settings }}</a>
@@ -60,7 +60,7 @@
                 </svg>
               </div>
               <div class="stat-content">
-                <h4>Total Bookings</h4>
+                <h4>{{ t.dashboard.totalBookings }}</h4>
                 <p class="stat-value">24</p>
                 <p class="stat-change">+12% from last month</p>
               </div>
@@ -74,7 +74,7 @@
                 </svg>
               </div>
               <div class="stat-content">
-                <h4>Total Earnings</h4>
+                <h4>{{ t.dashboard.totalEarnings }}</h4>
                 <p class="stat-value">$4,820</p>
                 <p class="stat-change">+8% from last month</p>
               </div>
@@ -101,7 +101,7 @@
                 </svg>
               </div>
               <div class="stat-content">
-                <h4>Average Rating</h4>
+                <h4>{{ t.dashboard.averageRating }}</h4>
                 <p class="stat-value">4.9</p>
                 <p class="stat-change">Based on 42 {{ t.property.reviews }}</p>
               </div>
@@ -111,8 +111,8 @@
           <div class="dashboard-sections">
             <div class="section-card upcoming-bookings">
               <div class="section-header">
-                <h2>Upcoming Bookings</h2>
-                <a href="#" class="view-all">View All</a>
+                <h2>{{ t.dashboard.upcomingBookings }}</h2>
+                <a href="#" class="view-all">{{ t.buttons.viewAll }}</a>
               </div>
               <div class="bookings-list">
                 <div class="booking-item">
@@ -122,7 +122,7 @@
                     <p>{{ t.detail.checkIn }}: Jan 15, 2024 • {{ t.detail.checkOut }}: Jan 18, 2024</p>
                   </div>
                   <div class="booking-status">
-                    <span class="status confirmed">Confirmed</span>
+                    <span class="status confirmed">{{ t.dashboard.confirmed }}</span>
                     <span class="booking-price">$450</span>
                   </div>
                 </div>
@@ -133,7 +133,7 @@
                     <p>{{ t.detail.checkIn }}: Jan 20, 2024 • {{ t.detail.checkOut }}: Jan 25, 2024</p>
                   </div>
                   <div class="booking-status">
-                    <span class="status confirmed">Confirmed</span>
+                    <span class="status confirmed">{{ t.dashboard.confirmed }}</span>
                     <span class="booking-price">$750</span>
                   </div>
                 </div>
@@ -143,7 +143,7 @@
             <div class="section-card your-properties">
               <div class="section-header">
                 <h2>{{ t.dashboard.yourListings }}</h2>
-                <button class="add-property-btn">Add New Property</button>
+                <button class="add-property-btn">{{ t.buttons.addNew }}</button>
               </div>
               <div class="properties-list">
                 <div class="property-item">
@@ -159,8 +159,8 @@
                     </div>
                   </div>
                   <div class="property-actions">
-                    <button class="action-btn edit">Edit</button>
-                    <button class="action-btn view">View</button>
+                    <button class="action-btn edit">{{ t.buttons.edit }}</button>
+                    <button class="action-btn view">{{ t.buttons.view }}</button>
                   </div>
                 </div>
                 <div class="property-item">
@@ -176,8 +176,8 @@
                     </div>
                   </div>
                   <div class="property-actions">
-                    <button class="action-btn edit">Edit</button>
-                    <button class="action-btn view">View</button>
+                    <button class="action-btn edit">{{ t.buttons.edit }}</button>
+                    <button class="action-btn view">{{ t.buttons.view }}</button>
                   </div>
                 </div>
               </div>
